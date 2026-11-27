@@ -3388,6 +3388,39 @@ export type Database = {
         }
         Relationships: []
       }
+      faltas_convenia_regras_prazo: {
+        Row: {
+          atualizado_em: string
+          dia_fechamento_folha: number
+          dia_limite_lancamento: number
+          id: boolean
+          observacao: string | null
+          prazo_justificativa_dias: number
+          trava_janela_folha_ativa: boolean
+          trava_prazo_justificativa_ativa: boolean
+        }
+        Insert: {
+          atualizado_em?: string
+          dia_fechamento_folha?: number
+          dia_limite_lancamento?: number
+          id?: boolean
+          observacao?: string | null
+          prazo_justificativa_dias?: number
+          trava_janela_folha_ativa?: boolean
+          trava_prazo_justificativa_ativa?: boolean
+        }
+        Update: {
+          atualizado_em?: string
+          dia_fechamento_folha?: number
+          dia_limite_lancamento?: number
+          id?: boolean
+          observacao?: string | null
+          prazo_justificativa_dias?: number
+          trava_janela_folha_ativa?: boolean
+          trava_prazo_justificativa_ativa?: boolean
+        }
+        Relationships: []
+      }
       horas_extras: {
         Row: {
           aprovado_em: string | null
@@ -5653,6 +5686,18 @@ export type Database = {
         Returns: number[]
       }
       fn_diff_jsonb: { Args: { new_row: Json; old_row: Json }; Returns: Json }
+      fn_faltas_convenia_prazos: {
+        Args: { p_data_falta: string }
+        Returns: {
+          hoje: string
+          janela_aberta: boolean
+          justificativa_aberta: boolean
+          periodo_fim: string
+          periodo_inicio: string
+          prazo_justificativa: string
+          prazo_lancamento: string
+        }[]
+      }
       fn_normalizar_escala: { Args: { p_escala: string }; Returns: string }
       fn_posto_servico_escala_normalizada: {
         Args: { p_posto_servico_id: string }
